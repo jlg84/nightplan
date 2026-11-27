@@ -1,0 +1,85 @@
+# Night Planner configuration
+# Copy this file to config.toml (or run  python3 nightplan.py init ) and edit it.
+# Lines starting with # are comments.
+
+# ---------------------------------------------------------------------------
+# Observing sites. Add as many [[site]] blocks as you like; choose one with
+# --site KEY. The one marked default = true is used when you don't say.
+# ---------------------------------------------------------------------------
+[[site]]
+key = "home"                       # short name for --site (letters, digits, hyphens)
+name = "Back garden"               # shown in the page title
+latitude = 51.4779                 # decimal degrees, south is negative
+longitude = -0.0015                # decimal degrees, west is negative
+elevation_m = 45
+timezone = "Europe/London"         # IANA name, e.g. "America/New_York", "Australia/Sydney", "Pacific/Auckland"
+default = true
+# Horizon files: plain text, one "azimuth altitude" pair per line (degrees, azimuth from true north),
+# as written by N.I.N.A., Astro Night Companion and others. # comments are ignored.
+# Every .hrz file in horizons/<key>/ next to this config is used automatically; you can also list files here.
+# Several files are merged, keeping the highest altitude at each azimuth.
+horizon_files = []                 # e.g. ["horizons/home/garden.hrz"]
+
+# [[site]]
+# key = "dark-site"
+# name = "Club dark site"
+# latitude = 52.1
+# longitude = -3.2
+# elevation_m = 300
+# timezone = "Europe/London"
+
+# ---------------------------------------------------------------------------
+# Imaging rigs. Each target is assigned the rig with the smallest field that holds it
+# (target size up to 60% of the field's short side, or max_target_arcmin if you set it).
+# The thumbnails are cut to the assigned rig's field of view.
+# ---------------------------------------------------------------------------
+[[rig]]
+code = "A"                          # short label shown on each card
+name = "8-inch SCT + 0.7x reducer + ASI533MC"
+focal_length_mm = 1422              # effective, i.e. after any reducer/barlow
+sensor_width_mm = 11.31
+sensor_height_mm = 11.31
+pixel_um = 3.76
+narrowband = "dual-band filter"     # shown for emission nebulae / planetaries (optional)
+broadband = "UV/IR cut"             # shown for galaxies, clusters, reflection nebulae (optional)
+picks = 2                           # how many "primary prospects" to suggest for this rig
+# max_target_arcmin = 14            # optional: override the automatic size limit
+# assign = false                    # optional: list the rig but never assign targets to it
+
+[[rig]]
+code = "B"
+name = "80 mm refractor + 0.8x + ASI2600MM"
+focal_length_mm = 384
+sensor_width_mm = 23.5
+sensor_height_mm = 15.7
+pixel_um = 3.76
+narrowband = "Ha / OIII / SII"
+broadband = "LRGB"
+picks = 2
+
+[[rig]]
+code = "C"
+name = "Camera + 135 mm lens"
+focal_length_mm = 135
+sensor_width_mm = 36.0
+sensor_height_mm = 24.0
+pixel_um = 4.4
+broadband = "none / light-pollution filter"
+picks = 1
+
+# Smart telescopes work too, e.g. Seestar S50: 250 mm, 5.57 x 3.13 mm sensor, 2.9 µm pixels.
+
+# ---------------------------------------------------------------------------
+# Altitude thresholds (degrees). A target's window is the time it is above `high`
+# during astronomical darkness AND above your horizon. Targets that never reach `high`
+# fall back to `mid` (*), then `low` (**), then `lowest` (***).
+# ---------------------------------------------------------------------------
+[thresholds]
+high = 45
+mid = 30
+low = 25
+lowest = 15
+
+[output]
+folder = "plans"                    # where pages are saved (relative to the current folder)
+thumbnail_width = 360               # pixels
